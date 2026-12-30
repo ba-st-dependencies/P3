@@ -4,72 +4,6 @@ on:
   - pull_request
   - workflow_dispatch
 jobs:
-   unit-tests-pharo-10:
-    runs-on: ubuntu-latest
-    name: Pharo64-10
-    services:
-      postgres:
-        image: postgres:latest
-        env:
-          POSTGRES_DB: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_PORT: 5432
-          POSTGRES_USER: postgres
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-    steps:
-      - uses: actions/checkout@v6
-      - name: Load Image and Run Tests
-        uses: ba-st-actions/pharo-ci@v10
-        with:
-          spec: .smalltalk.ston
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        timeout-minutes: 15
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v5
-        with:
-          name: Unit-Tests-Pharo-10
-          token: ${{ secrets.CODECOV_TOKEN }}
-          flags: unit
-   unit-tests-pharo-11:
-    runs-on: ubuntu-latest
-    name: Pharo64-11
-    services:
-      postgres:
-        image: postgres:latest
-        env:
-          POSTGRES_DB: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_PORT: 5432
-          POSTGRES_USER: postgres
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-    steps:
-      - uses: actions/checkout@v6
-      - name: Load Image and Run Tests
-        uses: ba-st-actions/pharo-ci@v11
-        with:
-          spec: .smalltalk.ston
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        timeout-minutes: 15
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v5
-        with:
-          name: Unit-Tests-Pharo-11
-          token: ${{ secrets.CODECOV_TOKEN }}
-          flags: unit
    unit-tests-pharo-12:
     runs-on: ubuntu-latest
     name: Pharo64-12
@@ -134,5 +68,38 @@ jobs:
         uses: codecov/codecov-action@v5
         with:
           name: Unit-Tests-Pharo-13
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: unit
+   unit-tests-pharo-14:
+    runs-on: ubuntu-latest
+    name: Pharo64-14
+    services:
+      postgres:
+        image: postgres:latest
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_PORT: 5432
+          POSTGRES_USER: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Load Image and Run Tests
+        uses: ba-st-actions/pharo-ci@v14
+        with:
+          spec: .smalltalk.ston
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        timeout-minutes: 15
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          name: Unit-Tests-Pharo-14
           token: ${{ secrets.CODECOV_TOKEN }}
           flags: unit
