@@ -48,7 +48,10 @@ BaselineOfP3 >> baselineOf: spec [
 	spec
 		for: #common
 		do: [
-			spec baseline: 'NeoJSON' with: [ spec repository: 'github://ba-st-dependencies/NeoJSON:v20' ].
+			spec baseline: 'NeoJSON' with: [
+				spec
+					repository: 'github://ba-st-dependencies/NeoJSON:v21';
+					loads: 'Deployment' ].
 			spec baseline: 'ZTimestamp' with: [ spec repository: 'github://ba-st-dependencies/ztimestamp:master' ].
 			spec baseline: 'Glorp' with: [ spec repository: 'github://ba-st-dependencies/Glorp:v9' ].
 			spec package: 'P3' with: [ spec requires: #('NeoJSON' 'ZTimestamp') ].
